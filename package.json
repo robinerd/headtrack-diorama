@@ -1,0 +1,23 @@
+{
+  "name": "headtrack-diorama",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "smoke": "tsc --noEmit && node scripts/smoke-check.mjs && node scripts/projection-check.mjs",
+    "vendor:mediapipe": "node scripts/vendor-mediapipe.mjs",
+    "postinstall": "node scripts/vendor-mediapipe.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.1.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.3"
+  }
+}

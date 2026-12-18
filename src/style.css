@@ -1,0 +1,302 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0c;
+  color: #e8e6e3;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 12, 0.92);
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-card {
+  max-width: 22rem;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.overlay-card h1 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.overlay-lead {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #c8c4be;
+}
+
+.privacy {
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #8a8884;
+}
+
+.start-btn {
+  padding: 0.65rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0a0a0c;
+  background: #e8dcc8;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  background: #f2e8d8;
+}
+
+.start-btn:focus-visible {
+  outline: 2px solid #e8dcc8;
+  outline-offset: 2px;
+}
+
+.overlay-message {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  min-height: 0;
+}
+
+.overlay-message:not(:empty) {
+  min-height: 1.25rem;
+}
+
+.overlay-error {
+  color: #f0a8a0;
+}
+
+.tracking-video {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}
+
+.tracking-status {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #9a9894;
+  background: rgba(12, 12, 16, 0.72);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.tracking-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #6a6864;
+}
+
+.tracking-status[data-state="active"] .tracking-dot {
+  background: #7cb87a;
+}
+
+.tracking-status[data-state="searching"] {
+  color: #b0a898;
+}
+
+.tracking-status[data-state="searching"] .tracking-dot {
+  background: #c4a86a;
+}
+
+#calibrate, #calibration button {
+  color: #ffdaaa;
+  background: #242323ed;
+  border: 1px solid #ffffff30;
+  border-radius: 0.6rem;
+  font: 600 0.875rem system-ui;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+}
+
+#calibrate {
+  position: fixed;
+  z-index: 11;
+  top: max(0.65rem, env(safe-area-inset-top));
+  right: max(0.65rem, env(safe-area-inset-right));
+}
+
+#calibration {
+  color-scheme: dark;
+  color: #f4ede4;
+  background: #19191bf7;
+  border: 0;
+  padding: 0;
+  margin: 0 0 0 auto;
+  width: min(21rem, 86vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: 100%;
+  overscroll-behavior: contain;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#calibration::backdrop { background: transparent; }
+#calibration section { padding: 0 1rem 2rem; }
+#calibration header, #calibration label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+#calibration header {
+  position: sticky;
+  top: 0;
+  padding: 0.7rem 1rem;
+  background: #19191b;
+  border-bottom: 1px solid #ffffff25;
+}
+#calibration h2 { font-size: 1.15rem; margin: 0; }
+#calibration h3 { margin: 1.4rem 0 0.6rem; font-size: 0.95rem; color: #ffdaaa; }
+#calibration p { color: #bbb8b5; font-size: 0.8rem; line-height: 1.45; }
+#calibration select, #calibration input[type="number"] {
+  font: inherit;
+  font-size: 16px;
+  border-radius: 0.45rem;
+  border: 1px solid #ffffff38;
+  background: #303034;
+  padding: 0.5rem;
+}
+#calibration select, #calibration input[type="range"] { width: 100%; margin-top: 0.5rem; }
+#calibration input[type="number"] { width: 5.5rem; text-align: right; }
+#calibration input:invalid { border-color: salmon; }
+#measurements label { margin-bottom: 0.45rem; }
+#calibration input[type="range"] { accent-color: #ffc98a; height: 2rem; }
+#calibration output { color: #ffdaaa; }
+.readout {
+  background: #101113;
+  padding: 0.7rem;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+  line-height: 1.6;
+  font-size: 0.8rem;
+}
+#eye-position { color: #abdfba; font-family: monospace; }
+#reset-preset { width: 100%; margin-top: 1rem; }
+.debug-toggle { margin-bottom: 1.2rem; }
+.debug-toggle input { width: 1.4rem; height: 1.4rem; accent-color: #ffc98a; }
+#viewing-eye { width: 100%; margin: 0.4rem 0 0.8rem; }
+#vanishing-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 27px;
+  height: 27px;
+  background:
+    linear-gradient(#00ffea 0 0) center / 100% 2px no-repeat,
+    linear-gradient(#00ffea 0 0) center / 2px 100% no-repeat;
+  filter: drop-shadow(0 0 2px black);
+}
+#camera-debug {
+  position: fixed;
+  z-index: 8;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 0.75rem;
+  width: min(52vw, 15rem);
+  margin: 0;
+  background: #101113;
+  border: 1px solid #ffffff50;
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+#camera-debug canvas {
+  display: block;
+  width: 100%;
+  max-height: 36dvh;
+  object-fit: contain;
+}
+#camera-debug figcaption {
+  padding: 0.4rem;
+  font: 12px/1.5 monospace;
+  white-space: pre-line;
+  color: #c1e6ce;
+}
+#camera-debug button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: white;
+  background: #000a;
+  font-size: 1.25rem;
+  border: 0;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+#calibration #camera-debug {
+  position: relative;
+  z-index: auto;
+  inset: auto;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+#calibration header { z-index: 1; }
+#calibration #camera-debug button { padding: 0; }
+#guide {
+  border: 1px solid #ffc98a55;
+  padding: 0.8rem;
+  border-radius: 0.6rem;
+}
+#guide summary { color: #ffdaaa; font-weight: 600; cursor: pointer; }
+#guide label { margin-bottom: 0.5rem; }
+#calibration #guide-step { color: #fff; font-size: 0.9rem; }
+#guide progress { width: 100%; accent-color: #abdfba; }
+#guide button { width: 100%; margin-top: 0.4rem; }
+#calibration #capture { background: #ffdaaa; color: #261b12; }
+#calibration #capture:disabled { opacity: 0.6; cursor: default; }
+#tracking-status[hidden] { display: none; }

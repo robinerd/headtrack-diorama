@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Headtrack Diorama</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <video id="tracking-video" class="tracking-video" playsinline muted autoplay aria-hidden="true"></video>
+      <div
+        id="tracking-status"
+        class="tracking-status"
+        hidden
+        aria-live="polite"
+      >
+        <span class="tracking-dot" aria-hidden="true"></span>
+        <span id="tracking-status-text">Head tracking active</span>
+      </div>
+      <canvas id="canvas"></canvas>
+      <div id="vanishing-point" hidden aria-hidden="true"></div>
+      <button id="calibrate" type="button" aria-haspopup="dialog">Calibrate</button>
+      <figure id="camera-debug" hidden>
+        <canvas aria-label="Mirrored camera with face and eye landmarks"></canvas>
+        <figcaption>Waiting for camera</figcaption>
+        <button type="button" aria-label="Hide camera preview">×</button>
+      </figure>
+      <dialog id="calibration" aria-labelledby="calibration-title">
+        <header>
+          <h2 id="calibration-title">Calibration</h2>
+          <button type="button" id="close-calibration" aria-label="Close calibration">Done</button>
+        </header>
+        <section>
+          <p id="detected"></p>
+          <label for="preset">Active preset</label>
+          <select id="preset"></select>
+          <p id="save-state" role="status"></p>
+          <details id="guide">
+            <summary>Guided calibration</summary>
+            <p>Start the camera first. Sit square to the screen. Measure straight from your eyes to the glass.</p>
+            <label>Distance (cm) <input id="distance" type="number" min="20" max="120" step="any" inputmode="decimal" placeholder="35" required /></label>
+            <label>Sideways (mm) <input id="travel" type="number" min="40" max="150" step="any" inputmode="decimal" value="85.6" required /></label>
+            <p>Mark two positions on a table using the long edge of a bank card (85.6 mm) or a ruler.</p>
+            <p id="guide-step" role="status"></p>
+            <progress id="capture-progress" max="12" value="0" hidden></progress>
+            <button type="button" id="capture">Capture center</button>
+            <button type="button" id="restart-guide">Start over</button>
+          </details>
+          <div class="readout">
+            <span>Eye position · mm</span>
+            <div id="eye-position">Waiting for tracking</div>
+            <div id="camera-angles"></div>
+          </div>
+          <label for="viewing-eye">Viewing eye</label>
+          <select id="viewing-eye">
+            <option value="0">Both · midpoint</option>
+            <option value="1">Left eye open</option>
+            <option value="2">Right eye open</option>
+          </select>
+          <label class="debug-toggle">Show vanishing point
+            <input id="show-point" type="checkbox" />
+          </label>
+          <p>For a ruler test, select the open eye. Depth edges aim at the crosshair. It can move off screen.</p>
+          <label class="debug-toggle">Camera + landmarks
+            <input id="show-camera" type="checkbox" />
+          </label>
+          <label for="smoothing">Smoothing <output for="smoothing" id="smoothing-value"></output></label>
+          <input id="smoothing" type="range" min="0" max="100" step="2" />
+          <p>Lower for faster response, higher for steadier tracking at rest. Smoothing eases off as you move.</p>
+          <label for="lateral">Sideways movement <output for="lateral" id="gain"></output></label>
+          <input id="lateral" type="range" min="25" max="150" step="5" />
+          <p>100% uses the camera estimate. Reduce for lighter parallax without changing depth.</p>
+          <div id="measurements"></div>
+          <button type="button" id="reset-preset">Reset this preset</button>
+        </section>
+      </dialog>
+      <div id="overlay" class="overlay" role="dialog" aria-labelledby="overlay-title">
+        <div class="overlay-card">
+          <h1 id="overlay-title">Headtrack Diorama</h1>
+          <p class="overlay-lead">
+            Look around a miniature room through your screen. Open Calibrate
+            to adjust tracking or show the camera and face landmarks.
+          </p>
+          <p class="privacy">
+            Everything runs in your browser on this device. Face tracking uses
+            vendored MediaPipe models from this app — no cloud vision, no uploads.
+          </p>
+          <p id="overlay-message" class="overlay-message" role="alert"></p>
+          <button type="button" id="start-btn" class="start-btn">
+            Allow camera &amp; enter
+          </button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+.certs/
+plans/
+public/mediapipe/wasm/
+public/models/face_landmarker.task
